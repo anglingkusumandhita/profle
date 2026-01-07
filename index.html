@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMK Nurul Fajeri - Unggul & Religius</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white shadow-lg">
+                        <i class="fas fa-school text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight text-blue-900 block leading-none">SMK NURUL FAJERI</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-semibold">Hulu Sungai Utara</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 font-medium text-sm uppercase tracking-wide">
+                    <a href="#home" class="text-blue-600 hover:text-blue-700 transition">Home</a>
+                    <a href="#tentang" class="text-slate-600 hover:text-blue-600 transition">Tentang</a>
+                    <a href="#fasilitas" class="text-slate-600 hover:text-blue-600 transition">Fasilitas</a>
+                    <a href="#berita" class="text-slate-600 hover:text-blue-600 transition">Berita</a>
+                    <a href="#kontak" class="text-slate-600 hover:text-blue-600 transition">Kontak</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="p-2 text-slate-600 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200">
+            <div class="px-4 py-6 space-y-4">
+                <a href="#home" class="block text-slate-700 font-medium mobile-link">Home</a>
+                <a href="#tentang" class="block text-slate-700 font-medium mobile-link">Tentang Kami</a>
+                <a href="#fasilitas" class="block text-slate-700 font-medium mobile-link">Fasilitas</a>
+                <a href="#berita" class="block text-slate-700 font-medium mobile-link">Berita & Kegiatan</a>
+                <a href="#kontak" class="block text-slate-700 font-medium mobile-link">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center hero-gradient text-white pt-20">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-7xl font-extrabold mb-6 animate-fade-in-up">Mencetak Generasi <span class="text-blue-400">Unggul & Religius</span></h1>
+            <p class="text-lg md:text-xl text-slate-200 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+                Wujudkan masa depan gemilang bersama SMK Nurul Fajeri. Pendidikan berkualitas dengan landasan iman dan takwa di Hulu Sungai Utara.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#kontak" class="bg-blue-600 hover:bg-blue-700 text-white px-10 py-4 rounded-full font-bold transition-all transform hover:scale-105 shadow-xl">
+                    Daftar Sekarang
+                </a>
+                <a href="#tentang" class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 px-10 py-4 rounded-full font-bold transition-all">
+                    Pelajari Lebih Lanjut
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Kami Section -->
+    <section id="tentang" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-blue-100 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+                    <div class="absolute -bottom-4 -right-4 w-32 h-32 bg-indigo-100 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=2070&auto=format&fit=crop" alt="Kegiatan Siswa" class="rounded-3xl shadow-2xl relative z-10">
+                </div>
+                <div>
+                    <span class="text-blue-600 font-bold tracking-widest uppercase text-sm">Tentang Kami</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold mt-3 mb-6 text-slate-900 leading-tight">Membangun Karakter Melalui Pendidikan Modern</h2>
+                    <p class="text-slate-600 mb-8 leading-relaxed">
+                        SMK Nurul Fajeri hadir sebagai lembaga pendidikan yang berkomitmen tinggi dalam mencetak tenaga kerja profesional yang memiliki karakter Islami yang kuat. Berlokasi di Hulu Sungai Utara, kami terus berinovasi dalam metode pembelajaran.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                            <h3 class="font-bold text-blue-900 mb-2 flex items-center">
+                                <i class="fas fa-bullseye mr-2 text-blue-600"></i> Visi
+                            </h3>
+                            <p class="text-sm text-slate-600 italic">"Menjadi pusat pendidikan kejuruan yang unggul dalam IPTEK dan kokoh dalam IMTAK."</p>
+                        </div>
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                            <h3 class="font-bold text-blue-900 mb-2 flex items-center">
+                                <i class="fas fa-rocket mr-2 text-blue-600"></i> Misi
+                            </h3>
+                            <ul class="text-sm text-slate-600 list-disc list-inside space-y-1">
+                                <li>Meningkatkan kualitas SDM</li>
+                                <li>Menjalin kemitraan industri</li>
+                                <li>Menanamkan nilai akhlakul karimah</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fasilitas Section -->
+    <section id="fasilitas" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <span class="text-blue-600 font-bold tracking-widest uppercase text-sm">Fasilitas Sekolah</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold mt-3 mb-16 text-slate-900">Mendukung Pembelajaran Maksimal</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Lab -->
+                <div class="bg-white p-8 rounded-3xl card-hover shadow-sm border border-slate-100">
+                    <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600 mb-6 mx-auto">
+                        <i class="fas fa-desktop text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Laboratorium Komputer</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Fasilitas komputer terbaru dengan spesifikasi tinggi untuk menunjang kompetensi digital siswa.</p>
+                </div>
+                <!-- Perpustakaan -->
+                <div class="bg-white p-8 rounded-3xl card-hover shadow-sm border border-slate-100">
+                    <div class="w-16 h-16 bg-green-50 rounded-2xl flex items-center justify-center text-green-600 mb-6 mx-auto">
+                        <i class="fas fa-book text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Perpustakaan Digital</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Koleksi buku fisik dan digital yang lengkap untuk memperluas wawasan literasi seluruh siswa.</p>
+                </div>
+                <!-- Lapangan -->
+                <div class="bg-white p-8 rounded-3xl card-hover shadow-sm border border-slate-100">
+                    <div class="w-16 h-16 bg-orange-50 rounded-2xl flex items-center justify-center text-orange-600 mb-6 mx-auto">
+                        <i class="fas fa-volleyball-ball text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Lapangan Olahraga</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Area olahraga yang luas untuk kegiatan futsal, basket, dan kegiatan luar ruangan lainnya.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Berita/Kegiatan Section -->
+    <section id="berita" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+                <div class="text-left">
+                    <span class="text-blue-600 font-bold tracking-widest uppercase text-sm">Update Terbaru</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold mt-3 text-slate-900">Berita & Kegiatan Siswa</h2>
+                </div>
+                <button class="text-blue-600 font-bold flex items-center hover:translate-x-2 transition">
+                    Lihat Semua Galeri <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- News 1 -->
+                <div class="group cursor-pointer">
+                    <div class="overflow-hidden rounded-2xl mb-4 h-60">
+                        <img src="https://images.unsplash.com/photo-1523240715181-01489a943ee2?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <span class="text-xs text-blue-600 font-bold uppercase tracking-wider">Pengumuman • 12 Okt 2023</span>
+                    <h3 class="text-lg font-bold mt-2 group-hover:text-blue-600 transition">Penerimaan Siswa Baru Gelombang I Tahun Ajaran 2024/2025</h3>
+                </div>
+                <!-- News 2 -->
+                <div class="group cursor-pointer">
+                    <div class="overflow-hidden rounded-2xl mb-4 h-60">
+                        <img src="lab.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <span class="text-xs text-blue-600 font-bold uppercase tracking-wider">Kegiatan • 05 Okt 2023</span>
+                    <h3 class="text-lg font-bold mt-2 group-hover:text-blue-600 transition">Workshop Literasi Digital dan Etika Berinternet Bagi Siswa</h3>
+                </div>
+                <!-- News 3 -->
+                <div class="group cursor-pointer">
+                    <div class="overflow-hidden rounded-2xl mb-4 h-60">
+                        <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=2073&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <span class="text-xs text-blue-600 font-bold uppercase tracking-wider">Prestasi • 28 Sep 2023</span>
+                    <h3 class="text-lg font-bold mt-2 group-hover:text-blue-600 transition">Siswa SMK Nurul Fajeri Meraih Juara 1 Lomba LKS Tingkat Provinsi</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak Section -->
+    <section id="kontak" class="py-24 bg-slate-900 text-white overflow-hidden relative">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl"></div>
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <div>
+                    <span class="text-blue-400 font-bold tracking-widest uppercase text-sm">Hubungi Kami</span>
+                    <h2 class="text-4xl font-extrabold mt-3 mb-8">Mari Bergabung <br>Menjadi Bagian Dari Kami</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-blue-600/20 rounded-xl flex items-center justify-center text-blue-400 flex-shrink-0">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Alamat Sekolah</h4>
+                                <p class="text-slate-400">Jl. KH Wahid Hasyim, Amuntai Tengah, Kab. Hulu Sungai Utara, Kalimantan Selatan.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-green-600/20 rounded-xl flex items-center justify-center text-green-400 flex-shrink-0">
+                                <i class="fab fa-whatsapp text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">WhatsApp Center</h4>
+                                <p class="text-slate-400">0812-3456-7890 (Admin Pendaftaran)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-indigo-600/20 rounded-xl flex items-center justify-center text-indigo-400 flex-shrink-0">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Email Resmi</h4>
+                                <p class="text-slate-400">info@smknurulfajeri.sch.id</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WhatsApp Button -->
+                    <a href="https://wa.me/6281234567890" target="_blank" class="mt-10 inline-flex items-center space-x-2 bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-full font-bold transition-all shadow-lg hover:shadow-green-500/20">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                        <span>Chat via WhatsApp</span>
+                    </a>
+                </div>
+
+                <div class="bg-white/5 p-4 rounded-3xl border border-white/10 backdrop-blur-sm">
+                    <!-- Placeholder for Google Maps -->
+                    <div class="w-full h-96 rounded-2xl overflow-hidden bg-slate-800 flex items-center justify-center relative">
+                        <iframe 
+                            class="absolute inset-0 w-full h-full opacity-80"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15949.799753066539!2d115.2415392!3d-2.4206803!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dfaa37385555555%3A0x123456789abcdef0!2sAmuntai!5e0!3m2!1sid!2sid!4v1620000000000!5m2!1sid!2sid" 
+                            style="border:0;" allowfullscreen="" loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-500 py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                <p>&copy; 2023 SMK Nurul Fajeri. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-blue-400 transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-blue-400 transition"><i class="fab fa-instagram text-lg"></i></a>
+                    <a href="#" class="hover:text-blue-400 transition"><i class="fab fa-youtube"></i></a>
+                </div>
+                <p class="text-xs uppercase tracking-widest">Designed for Excellence</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close menu when link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Intersection Observer for Reveal Animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        // Apply observer to sections
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-1000', 'translate-y-10', 'opacity-0');
+            observer.observe(section);
+        });
+
+        // Navbar shadow on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+    </script>
+
+</body>
+</html>
