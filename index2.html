@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teachable Machine - p5.js & ml5.js</title>
+  
+  <!-- Memuat Library p5.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+  
+  <!-- Memuat Library ml5.js (Versi 0.12.2 sangat stabil untuk Teachable Machine) -->
+  <script src="https://unpkg.com/ml5@0.12.2/dist/ml5.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #1a1a1a;
+      color: white;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 24px;
+      color: #00ffcc;
+      text-align: center;
+    }
+
+    p {
+      margin-top: 5px;
+      font-size: 14px;
+      color: #cccccc;
+      text-align: center;
+      max-width: 600px;
+    }
+
+    /* Container untuk canvas p5.js */
+    #canvas-container {
+      position: relative;
+      box-shadow: 0 4px 20px rgba(0, 255, 204, 0.2);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid #333;
+    }
+
+    /* Styling untuk status loading */
+    #status {
+      margin-top: 10px;
+      font-style: italic;
+      color: #ffcc00;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Deteksi Objek Teachable Machine</h1>
+  <p>Pastikan Anda memberikan izin akses kamera browser.</p>
+  
+  <div id="canvas-container">
+    <!-- Canvas p5.js akan dibuat di sini secara otomatis -->
+  </div>
+
+  <div id="status">Menginisialisasi kamera dan model...</div>
+
+  <script>
+    // --- KONFIGURASI ---
+    // Link Model Teachable Machine Anda
+    let imageModelURL = 'https://teachablemachine.withgoogle.com/models/biyLK59LF/';
+    
+    // Variabel Global
+    let classifier;
+    let video;
+    let label = "Menunggu...";
+    let confidence = 0;
+    let isModelReady = false;
+
+    // 1. Preload: Memuat model sebelum aplikasi dimulai
+    function preload() {
+      // Memuat file model.json dan metadata.json dari URL
+      classifier = ml5.imageClassifier(imageModelURL + 'model.json');
+    }
+
+    // 2. Setup: Inisialisasi Canvas dan Video
+    function setup() {
+      // Membuat canvas dengan ukuran 640x480
+      let cnv = createCanvas(640, 480);
+      cnv.parent('canvas-container'); // Memasukkan canvas ke dalam div HTML
+
+      // Mengakses kamera webcam
+      video = createCapture(VIDEO);
+      video.size(640, 480);
+      video.hide(); // Menyembunyikan elemen video HTML asli (kita akan menggambarnya di canvas)
+
+      // Memulai klasifikasi
+      classifyVideo();
+    }
+
+    // 3. Draw: Loop rendering (dijalankan berulang kali)
+    function draw() {
+      background(0);
+
+      if (video.loadedmetadata) {
+        // Efek Cermin (Mirroring)
+        push();
+        translate(width, 0);
+        scale(-1, 1);
+        image(video, 0, 0, width, height);
+        pop();
+
+        // Menggambar UI Label
+        drawInterface();
+      } else {
+        // Tampilan loading jika kamera belum siap
+        textAlign(CENTER, CENTER);
+        fill(255);
+        text("Memuat Kamera...", width/2, height/2);
+      }
+    }
+
+    // Fungsi Pembantu: Menggambar teks label dan kotak latar belakang
+    function drawInterface() {
+      // Kotak transparan di bagian bawah
+      fill(0, 0, 0, 150);
+      noStroke();
+      rect(0, height - 80, width, 80);
+
+      // Teks Label
+      fill(0, 255, 204);
+      textSize(32);
+      textAlign(CENTER);
+      textStyle(BOLD);
+      text(label, width / 2, height - 45);
+
+      // Teks Confidence (Tingkat Keyakinan)
+      fill(255);
+      textSize(16);
+      textStyle(NORMAL);
+      let confPercent = (confidence * 100).toFixed(2);
+      text(`Keyakinan: ${confPercent}%`, width / 2, height - 20);
+    }
+
+    // 4. Logika Klasifikasi
+    function classifyVideo() {
+      // Membalik video untuk prediksi agar sesuai dengan input visual (opsional, tergantung training)
+      // Namun biasanya ml5 menangani ini dengan baik. Kita kirim video stream langsung.
+      classifier.classify(video, gotResult);
+    }
+
+    // 5. Callback ketika hasil didapatkan
+    function gotResult(error, results) {
+      if (error) {
+        console.error(error);
+        return;
+      }
+
+      // Update UI Status
+      document.getElementById('status').innerText = "Model Aktif - Mendeteksi...";
+      document.getElementById('status').style.color = "#00ffcc";
+
+      // Mengambil hasil dengan probabilitas tertinggi (index 0)
+      label = results[0].label;
+      confidence = results[0].confidence;
+
+      // Terus lakukan klasifikasi (Looping)
+      classifyVideo();
+    }
+  </script>
+</body>
+</html>
